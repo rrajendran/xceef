@@ -1,0 +1,16 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#f3f3f3" stroke="none"/>
+  
+  <!-- Image icon representation -->
+  <rect x="30" y="35" width="68" height="50" rx="4" fill="#ffffff" stroke="none"/>
+  
+  <!-- Mountain/landscape shape inside -->
+  <path d="M35 75 L50 55 L65 65 L85 45 L93 75 Z" fill="#007acc" opacity="0.6"/>
+  
+  <!-- Sun/circle in corner -->
+  <circle cx="80" cy="48" r="6" fill="#ffa500"/>
+  
+  <!-- EXIF text at bottom -->
+  <text x="64" y="102" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#333333" text-anchor="middle">EXIF</text>
+</svg>

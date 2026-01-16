@@ -1,0 +1,15 @@
+# Context Menu
+- Items in the context menu (right-click) allow quick access to common actions.
+- Available options for files include:
+  - View Metadata
+  - Copy Metadata
+  - Export Metadata
+  - Copy Path
+  - Open Containing Folder
+  - Refresh
+  - Remove select all, paste, copy, and cut options
+- Available options for folders only
+  - Copy Path
+  - Open Containing Folder
+  - Refresh
+  - Remove select all, paste, copy, and cut options

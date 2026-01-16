@@ -1,0 +1,82 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(http-equiv="Content-Security-Policy", content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:")
+    base(href=projectRoot + "/")
+    title Xceef
+    link(rel="stylesheet", href="./static/css/application.css")
+    link(rel="stylesheet", href="./static/css/update-notification.css")
+    link(rel="stylesheet", href="./node_modules/font-awesome/css/font-awesome.min.css")
+    link(rel="stylesheet", href="./node_modules/jstree/dist/themes/default/style.min.css")
+  body
+    div#app-container
+      div#sidebar
+        div#sidebar-header
+          i.fa.fa-home 
+          span  File Explorer
+        div#tree
+        div#sidebar-resize-handle
+      div#editor-area
+        div#tabs-container
+          div#tabs
+        div#editor-content
+          div#welcome-screen.view-container.active(data-view="welcome")
+            div.welcome-message
+              img.welcome-icon(src="./assets/icons/icon-dark.svg", alt="Xceef", id="welcome-screen-icon")
+              h1.welcome-title Xceef
+              p.welcome-subtitle See Beyond the Image - Professional EXIF metadata viewer and editor
+              
+              div.welcome-section
+                h2.section-title Getting Started
+                p.section-text Select a file or folder from the file explorer on the left to begin viewing metadata
+              
+              div.welcome-features
+                div.feature-grid
+                  div.feature-item
+                    i.fa.fa-image
+                    h3 View Metadata
+                    p Browse and analyze EXIF data from your images
+                  div.feature-item
+                    i.fa.fa-edit
+                    h3 Edit Properties
+                    p Modify metadata fields and save changes
+                  div.feature-item
+                    i.fa.fa-folder-open
+                    h3 Batch Processing
+                    p Process multiple files at once
+                  div.feature-item
+                    i.fa.fa-download
+                    h3 Export Data
+                    p Export metadata to JSON format
+              
+              div.welcome-section
+                h2.section-title Keyboard Shortcuts
+                div.shortcuts-grid
+                  div.shortcut-item
+                    kbd Cmd/Ctrl + O
+                    span Open File
+                  div.shortcut-item
+                    kbd Cmd/Ctrl + S
+                    span Save Changes
+                  div.shortcut-item
+                    kbd Cmd/Ctrl + ,
+                    span Open Settings
+                  div.shortcut-item
+                    kbd Cmd/Ctrl + R
+                    span Refresh
+              
+              div.welcome-section.about-section
+                h2.section-title About
+                div.about-content
+                  p.app-name Xceef
+                  p.app-version Version 1.0.0
+                  p.app-author By Ramesh Rajendran
+
+    script(src="./node_modules/jquery/dist/jquery.min.js")
+    script(src="./node_modules/jstree/dist/jstree.min.js")
+    script(src="./static/js/theme.js")
+    script(src="./static/js/tabs.js")
+    script(src="./src/renderer/update-notification.js")
+    script(src="./src/renderer/renderer.js")

@@ -1,0 +1,287 @@
+// Tab management system for VS Code-like interface
+class TabManager {
+  constructor(isSettingsWindow = false) {
+    this.isSettingsWindow = isSettingsWindow;
+    this.tabs = new Map();
+    this.activeTab = null;
+    this.tabCounter = 1;
+    this.init();
+  }
+
+  init() {
+    this.bindEvents();
+    // Initialize with appropriate default tab
+    if (this.isSettingsWindow) {
+      this.createTab('settings', 'Settings', true);
+    }
+    // Main window starts with no tabs - home view is active by default
+  }
+
+  bindEvents() {
+    // Tab click events
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.tab')) {
+        const tab = e.target.closest('.tab');
+        const view = tab.dataset.view;
+        this.switchToTab(view);
+      }
+
+      if (e.target.classList.contains('tab-close')) {
+        e.stopPropagation();
+        const tab = e.target.closest('.tab');
+        const view = tab.dataset.view;
+        this.closeTab(view);
+      }
+
+      if (e.target.id === 'new-tab-btn') {
+        this.createNewFileTab();
+      }
+    });
+  }
+
+  createTab(viewId, title, isActive = false) {
+    if (this.tabs.has(viewId)) {
+      this.switchToTab(viewId);
+      return;
+    }
+
+    const tabElement = document.createElement('div');
+    tabElement.className = `tab${isActive ? ' active' : ''}`;
+    tabElement.dataset.view = viewId;
+
+    tabElement.innerHTML = `
+      <span class="tab-title">${title}</span>
+      <span class="tab-close">×</span>
+    `;
+
+    document.getElementById('tabs').appendChild(tabElement);
+    this.tabs.set(viewId, { element: tabElement, title, viewId });
+
+    if (isActive) {
+      this.activeTab = viewId;
+      this.showView(viewId);
+    }
+
+    return tabElement;
+  }
+
+  createNewFileTab(filePath = null) {
+    const tabId = `file-${this.tabCounter++}`;
+    const title = filePath ? this.getFileName(filePath) : `Untitled-${this.tabCounter}`;
+    this.createTab(tabId, title, true);
+
+    // Create file view container
+    this.createFileView(tabId, filePath);
+  }
+
+  createFileView(tabId, filePath) {
+    const viewContainer = document.createElement('div');
+    viewContainer.className = 'view-container';
+    viewContainer.dataset.view = tabId;
+    viewContainer.innerHTML = `
+      <div class="file-view">
+        <div class="file-header">
+          <span class="file-name">${filePath ? this.getFileName(filePath) : 'Untitled'}</span>
+          <div class="file-actions">
+            <button class="btn btn-secondary" id="refresh-file">Refresh</button>
+            <button class="btn btn-secondary" id="view-json-file">View JSON</button>
+          </div>
+        </div>
+        <div class="file-content">
+          <div class="metadata" id="metadata-${tabId}">
+            ${filePath ? 'Loading metadata...' : 'Select a file to view metadata'}
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('main').appendChild(viewContainer);
+
+    if (filePath) {
+      // Load file metadata
+      this.loadFileMetadata(tabId, filePath);
+    }
+  }
+
+  createSettingsTab() {
+    if (this.tabs.has('settings')) {
+      this.switchToTab('settings');
+      return;
+    }
+
+    this.createTab('settings', 'Settings', true);
+    // The settings view should already exist in the HTML
+    this.showView('settings');
+
+    // Load settings content dynamically if needed
+    this.loadSettingsContent();
+  }
+
+  loadSettingsContent() {
+    // Settings content is already in the HTML, just ensure it's properly initialized
+    // The settings.js should handle initialization when the DOM is ready
+  }
+
+  switchToTab(viewId) {
+    if (!this.tabs.has(viewId)) return;
+
+    // Update tab active state
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    this.tabs.get(viewId).element.classList.add('active');
+
+    // Update view active state
+    document.querySelectorAll('.view-container').forEach(view => view.classList.remove('active'));
+    const viewElement = document.querySelector(`.view-container[data-view="${viewId}"]`);
+    if (viewElement) {
+      viewElement.classList.add('active');
+    }
+
+    this.activeTab = viewId;
+  }
+
+  closeTab(viewId) {
+    if (this.isSettingsWindow && viewId === 'settings') {
+      // In settings window, closing the settings tab closes the entire window
+      if (window.electronAPI && window.electronAPI.closeSettings) {
+        window.electronAPI.closeSettings();
+      }
+      return;
+    }
+
+    const tab = this.tabs.get(viewId);
+    if (!tab) return;
+
+    // Remove tab element
+    tab.element.remove();
+
+    // Remove view container
+    const viewElement = document.querySelector(`.view-container[data-view="${viewId}"]`);
+    if (viewElement) {
+      viewElement.remove();
+    }
+
+    // Remove from tabs map
+    this.tabs.delete(viewId);
+
+    // Switch to another tab if this was active
+    if (this.activeTab === viewId) {
+      const remainingTabs = Array.from(this.tabs.keys());
+      if (remainingTabs.length > 0) {
+        this.switchToTab(remainingTabs[0]);
+      } else {
+        // No more tabs, switch back to home view
+        this.activeTab = null;
+        this.showView('home');
+      }
+    }
+  }
+
+  showView(viewId) {
+    document.querySelectorAll('.view-container').forEach(view => view.classList.remove('active'));
+    const viewElement = document.querySelector(`.view-container[data-view="${viewId}"]`);
+    if (viewElement) {
+      viewElement.classList.add('active');
+    }
+  }
+
+  loadFileMetadata(tabId, filePath) {
+    // Use the existing renderer logic but target the specific tab
+    const metadataElement = document.getElementById(`metadata-${tabId}`);
+    if (!metadataElement) return;
+
+    const ext = filePath.split('/').pop().toLowerCase().split('.').pop();
+    // Check if it's a supported file type (simplified check)
+    const supportedExtensions = ['jpg', 'jpeg', 'png', 'tiff', 'tif', 'gif', 'bmp', 'raw', 'cr2', 'nef', 'mp4', 'avi', 'mov', 'mkv', 'wmv', 'flv', 'webm'];
+
+    if (!supportedExtensions.includes(ext)) {
+      metadataElement.innerHTML = '<p>This file type is not supported for EXIF metadata viewing.</p>';
+      return;
+    }
+
+    metadataElement.innerHTML = '<p>Loading metadata...</p>';
+
+    // Call the main process to get metadata
+    if (window.electronAPI && window.electronAPI.execExiftool) {
+      window.electronAPI.execExiftool(filePath).then(stdout => {
+        try {
+          const metadata = JSON.parse(stdout);
+          this.renderMetadataForTab(tabId, metadata, filePath);
+        } catch (e) {
+          metadataElement.innerHTML = `<pre>Error parsing metadata: ${e.message}</pre>`;
+        }
+      }).catch(error => {
+        metadataElement.innerHTML = `<pre>Error loading metadata: ${error.message}</pre>`;
+      });
+    }
+  }
+
+  renderMetadataForTab(tabId, metadata, filePath) {
+    const metadataElement = document.getElementById(`metadata-${tabId}`);
+    if (!metadataElement) return;
+
+    let html = `<h3>EXIF Metadata for ${this.getFileName(filePath)}</h3>`;
+
+    // Group metadata by categories (simplified version)
+    const categories = {
+      'File Info': ['SourceFile', 'FileName', 'Directory', 'FileSize'],
+      'Image Info': ['ImageWidth', 'ImageHeight', 'Make', 'Model', 'DateTimeOriginal'],
+      'Other': []
+    };
+
+    Object.keys(categories).forEach(category => {
+      const fields = categories[category];
+      const categoryData = {};
+
+      fields.forEach(field => {
+        if (metadata[field] !== undefined) {
+          categoryData[field] = metadata[field];
+        }
+      });
+
+      if (Object.keys(categoryData).length > 0) {
+        html += `<h4>${category}</h4><dl>`;
+        Object.entries(categoryData).forEach(([key, value]) => {
+          html += `<dt>${key}:</dt><dd>${value}</dd>`;
+        });
+        html += `</dl>`;
+      }
+    });
+
+    // Add any remaining fields to "Other"
+    const usedFields = Object.values(categories).flat();
+    const otherFields = Object.keys(metadata).filter(key => !usedFields.includes(key));
+
+    if (otherFields.length > 0) {
+      html += `<h4>Other Metadata</h4><dl>`;
+      otherFields.slice(0, 20).forEach(key => { // Limit to first 20 fields
+        html += `<dt>${key}:</dt><dd>${metadata[key]}</dd>`;
+      });
+      if (otherFields.length > 20) {
+        html += `<dt>...</dt><dd>${otherFields.length - 20} more fields</dd>`;
+      }
+      html += `</dl>`;
+    }
+
+    metadataElement.innerHTML = html;
+  }
+
+  getFileName(filePath) {
+    return filePath.split('/').pop() || filePath.split('\\').pop() || 'Unknown';
+  }
+
+  // Public API for external use
+  openFile(filePath) {
+    this.createNewFileTab(filePath);
+  }
+
+  openSettings() {
+    this.createSettingsTab();
+  }
+}
+
+// Global tab manager instance
+const isSettingsWindow = document.title.includes('Settings');
+const tabManager = new TabManager(isSettingsWindow);
+
+// Export for use in other scripts
+window.tabManager = tabManager;

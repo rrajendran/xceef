@@ -1,0 +1,44 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(http-equiv="Content-Security-Policy", content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:")
+    base(href=projectRoot + "/")
+    title Settings - Xceef
+    link(rel="stylesheet", href="./static/css/application.css")
+    link(rel="stylesheet", href="./node_modules/font-awesome/css/font-awesome.min.css")
+  body
+    div#tabs-container
+      div#tabs
+      div#new-tab-btn +
+    div#main
+      div.view-container.active(data-view="settings")
+        .header
+          h1 Settings
+        .container
+          .sidebar
+            h2 Settings
+            ul
+              li
+                a(href="#general", class="active") General
+              li
+                a(href="#exiftool") ExifTool
+              li
+                a(href="#filetypes") File Types
+              li
+                a(href="#metadata") Metadata Categories
+              li
+                a(href="#developer") Developer Tools
+          .content
+            .search-container
+              input.search-input(type="text", placeholder="Search settings")
+            #status.status(style="display: none;")
+            #settings-content
+              // Settings will be loaded here
+            .button-group
+              button.btn.btn-primary#save-btn Save
+              button.btn.btn-secondary#close-btn Close
+    script(src="./static/js/theme.js")
+    script(src="./static/js/tabs.js")
+    script(src="./static/js/settings.js")

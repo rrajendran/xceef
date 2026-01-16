@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - EXIF Viewer</title>
+    <link rel="stylesheet" href="static/css/settings.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Settings</h1>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Settings</h2>
+            <ul>
+                <li><a href="#general" class="active">General</a></li>
+                <li><a href="#exiftool">ExifTool</a></li>
+                <li><a href="#filetypes">File Types</a></li>
+                <li><a href="#metadata">Metadata Categories</a></li>
+                <li><a href="#developer">Developer Tools</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search settings">
+            </div>
+
+            <div id="status" class="status" style="display: none;"></div>
+
+            <div id="settings-content">
+                <!-- Settings will be loaded here -->
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" id="save-btn">Save</button>
+                <button class="btn btn-secondary" id="close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/settings.js"></script>
+</body>
+</html>
+
+</body>
+</html>

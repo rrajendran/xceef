@@ -1,0 +1,96 @@
+{
+  "name": "xceef",
+  "version": "1.0.3",
+  "description": "Multimedia EXIF viewer and Editor",
+  "main": "src/main/main.js",
+  "author": "Xceef rameshchinnu61@gmail.com",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "generate-icons": "node assets/icons/generate-icons-sharp.js"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.3",
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.7.3",
+    "file-type": "^21.3.0",
+    "font-awesome": "^4.7.0",
+    "is-html": "^3.2.0",
+    "jquery": "^3.7.1",
+    "jstree": "^3.3.16",
+    "mime-types": "^3.0.2",
+    "nedb": "^1.8.0",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "js-beautify": "^1.14.8",
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.xceef.clipboard",
+    "productName": "Xceef",
+    "publish": {
+      "provider": "github",
+      "owner": "rrajendran",
+      "repo": "xceef",
+      "releaseType": "release"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*",
+      "!build/**/*",
+      "!*.md",
+      "!package-lock.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icons/icon-macosx.png"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icons/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "icon": "assets/icons",
+      "category": "Utility",
+      "maintainer": "Ramesh Rajendran rameshchinnu61@gmail.com"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

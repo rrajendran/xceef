@@ -1,0 +1,134 @@
+/* Update Notification Styles */
+.update-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  max-width: 400px;
+  background: var(--vscode-panel-background, #ffffff);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(-20px);
+  border: 1px solid var(--vscode-border-color, #e0e0e0);
+}
+
+.update-notification.hidden {
+  display: none;
+}
+
+.update-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.update-content {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 12px;
+}
+
+.update-icon {
+  flex-shrink: 0;
+  color: var(--vscode-accent-color, #0066cc);
+  width: 24px;
+  height: 24px;
+}
+
+.update-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--vscode-foreground, #333333);
+  margin-bottom: 4px;
+}
+
+.update-description {
+  font-size: 12px;
+  color: var(--vscode-foreground, #666666);
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.update-progress {
+  margin-top: 8px;
+}
+
+.update-progress.hidden {
+  display: none;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background-color: var(--vscode-input-background, #e0e0e0);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--vscode-accent-color, #0066cc);
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--vscode-foreground, #666666);
+  opacity: 0.8;
+  text-align: right;
+}
+
+.update-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--vscode-foreground, #666666);
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.update-close:hover {
+  background-color: var(--vscode-list-hover-background, rgba(0, 0, 0, 0.05));
+  opacity: 1;
+}
+
+/* Animation keyframes */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}

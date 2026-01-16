@@ -1,0 +1,7 @@
+/* Application CSS - Imports all component stylesheets */
+
+/* Core application styles */
+@import url('main.css');
+
+/* Form components and controls */
+@import url('forms.css');
