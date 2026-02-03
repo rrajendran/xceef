@@ -25,6 +25,7 @@
     "jstree": "^3.3.16",
     "mime-types": "^3.0.2",
     "nedb": "^1.8.0",
+    "font-awesome": "^4.7.0",
     "pug": "^3.0.3"
   },
   "devDependencies": {
@@ -46,11 +47,15 @@
       "output": "dist"
     },
     "files": [
-      "**/*",
-      "!dist/**/*",
-      "!build/**/*",
-      "!*.md",
-      "!package-lock.json"
+      "app/**",
+      "assets/**",
+      "config/**",
+      "index.html",
+      "settings.html",
+      "src/**",
+      "static/**",
+      "node_modules/**",
+      "package.json"
     ],
     "mac": {
       "category": "public.app-category.productivity",
