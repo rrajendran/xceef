@@ -118,6 +118,7 @@ function createWindow(isSettings = false) {
       if (splashWindow && !splashWindow.isDestroyed()) {
         splashWindow.close();
       }
+      window.maximize();
       window.show();
     });
   }

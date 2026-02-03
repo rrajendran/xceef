@@ -139,4 +139,6 @@ if (document.readyState === 'loading') {
   new UpdateNotification();
 }
 
-module.exports = UpdateNotification;
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = UpdateNotification;
+}
