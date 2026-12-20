@@ -216,10 +216,26 @@ impl ExifTool {
             "-api",
             "largefilesupport=1",
         ]);
+        // Values go through a UTF-8 argument file: on Windows, command-line arguments are
+        // converted to the ANSI code page and non-ASCII text would be replaced by "?".
+        let mut argfile = String::new();
         for c in changes {
-            cmd.args(tag_args(c));
+            for a in tag_args(c) {
+                argfile.push_str(&a.replace(['\r', '\n'], " "));
+                argfile.push('\n');
+            }
         }
-        cmd.arg(path);
+        argfile.push_str(&path.replace(['\r', '\n'], " "));
+        argfile.push('\n');
+        let mut tmp = tempfile::Builder::new()
+            .prefix("xceef-args-")
+            .suffix(".txt")
+            .tempfile()
+            .map_err(|e| format!("could not create a temporary file: {e}"))?;
+        std::io::Write::write_all(&mut tmp, argfile.as_bytes())
+            .map_err(|e| format!("could not write a temporary file: {e}"))?;
+        cmd.args(["-charset", "utf8", "-charset", "filename=utf8", "-@"]);
+        cmd.arg(tmp.path());
         let o = cmd
             .output()
             .map_err(|e| format!("could not run ExifTool: {e}"))?;
