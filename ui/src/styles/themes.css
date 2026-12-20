@@ -1,0 +1,86 @@
+/* Twelve themes: light, dark and ten named palettes. "System" resolves to light/dark at runtime.
+   Each theme only sets variables; glass.css and app.css consume them. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg1: #e6edfd; --bg2: #f3e7ff; --bg3: #def5ee;
+  --text: #1c1c1e; --muted: #5f6470; --accent: #0a84ff; --accent-2: #5e5ce6; --on-accent: #fff;
+  --tint: 255 255 255; --tint-a: .52; --line: 0 0 0; --line-a: .1; --field: 255 255 255; --field-a: .6;
+  --danger: #d70015; --ok: #1f9d55; --shadow: 30 40 80;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg1: #10131f; --bg2: #1c1433; --bg3: #0e2326;
+  --text: #f2f2f7; --muted: #a0a4b3; --accent: #0a84ff; --accent-2: #7d7aff; --on-accent: #fff;
+  --tint: 44 46 64; --tint-a: .5; --line: 255 255 255; --line-a: .12; --field: 0 0 0; --field-a: .28;
+  --danger: #ff6b6b; --ok: #4cd37b; --shadow: 0 0 0;
+}
+[data-theme="classic-blue"] {
+  color-scheme: dark;
+  --bg1: #0a1a33; --bg2: #123766; --bg3: #0a2b47;
+  --text: #e8f1ff; --muted: #94acd0; --accent: #3b9cff; --accent-2: #5ec2ff; --on-accent: #04162b;
+  --tint: 24 52 96; --tint-a: .5; --line: 160 200 255; --line-a: .18; --field: 4 16 40; --field-a: .4;
+  --danger: #ff7b7b; --ok: #54d68a; --shadow: 0 6 20;
+}
+[data-theme="tech-neon"] {
+  color-scheme: dark;
+  --bg1: #06060f; --bg2: #160a30; --bg3: #052630;
+  --text: #eafcff; --muted: #86a7b4; --accent: #00f0ff; --accent-2: #ff2bd6; --on-accent: #001418;
+  --tint: 18 14 40; --tint-a: .56; --line: 0 240 255; --line-a: .28; --field: 0 0 10; --field-a: .5;
+  --danger: #ff5c8a; --ok: #3dffa0; --shadow: 0 0 30;
+}
+[data-theme="elegant-purple"] {
+  color-scheme: dark;
+  --bg1: #1a1030; --bg2: #2f1760; --bg3: #1c1140;
+  --text: #f4ecff; --muted: #b3a1d6; --accent: #b57bff; --accent-2: #ff8bd0; --on-accent: #1a0a33;
+  --tint: 70 40 120; --tint-a: .42; --line: 220 190 255; --line-a: .18; --field: 14 6 30; --field-a: .4;
+  --danger: #ff7aa8; --ok: #6fe3a5; --shadow: 10 0 30;
+}
+[data-theme="warm-intelligence"] {
+  color-scheme: light;
+  --bg1: #fbeedd; --bg2: #f9dccb; --bg3: #f6efdc;
+  --text: #3a2a1f; --muted: #7a6554; --accent: #d9622b; --accent-2: #e8a33d; --on-accent: #fff;
+  --tint: 255 250 242; --tint-a: .55; --line: 90 50 20; --line-a: .14; --field: 255 252 246; --field-a: .65;
+  --danger: #b3261e; --ok: #2f8f4e; --shadow: 90 50 20;
+}
+[data-theme="ocean"] {
+  color-scheme: dark;
+  --bg1: #052a3a; --bg2: #07607f; --bg3: #0a3a50;
+  --text: #e6fbff; --muted: #8fc2cf; --accent: #2ad4c0; --accent-2: #4aa8ff; --on-accent: #022a26;
+  --tint: 10 70 96; --tint-a: .46; --line: 160 240 255; --line-a: .18; --field: 2 22 32; --field-a: .4;
+  --danger: #ff7f7f; --ok: #55e0a0; --shadow: 0 20 30;
+}
+[data-theme="forest"] {
+  color-scheme: dark;
+  --bg1: #0a1d12; --bg2: #174a2e; --bg3: #0e2a1d;
+  --text: #e8f8ee; --muted: #94c0a4; --accent: #5fd38a; --accent-2: #c5e86c; --on-accent: #06210f;
+  --tint: 22 70 44; --tint-a: .46; --line: 180 255 200; --line-a: .16; --field: 3 18 10; --field-a: .4;
+  --danger: #ff8a7a; --ok: #7be3a0; --shadow: 0 16 8;
+}
+[data-theme="sunset"] {
+  color-scheme: light;
+  --bg1: #ffd5bd; --bg2: #ffbfd3; --bg3: #ffe7b4;
+  --text: #3b1f2b; --muted: #85586a; --accent: #ff5e5b; --accent-2: #ff9f1c; --on-accent: #fff;
+  --tint: 255 244 236; --tint-a: .5; --line: 120 40 50; --line-a: .14; --field: 255 250 246; --field-a: .62;
+  --danger: #c1121f; --ok: #2a9d62; --shadow: 140 50 60;
+}
+[data-theme="rose-quartz"] {
+  color-scheme: light;
+  --bg1: #fde1ec; --bg2: #efddf8; --bg3: #ffecee;
+  --text: #3a1f2e; --muted: #86607a; --accent: #e0457b; --accent-2: #a45be0; --on-accent: #fff;
+  --tint: 255 246 249; --tint-a: .55; --line: 120 40 80; --line-a: .13; --field: 255 251 253; --field-a: .65;
+  --danger: #b00040; --ok: #2c9a68; --shadow: 140 50 100;
+}
+[data-theme="graphite"] {
+  color-scheme: dark;
+  --bg1: #19191b; --bg2: #2b2c30; --bg3: #212225;
+  --text: #ececef; --muted: #9a9ca4; --accent: #8e9aaf; --accent-2: #c0c8d8; --on-accent: #101114;
+  --tint: 52 53 58; --tint-a: .52; --line: 255 255 255; --line-a: .1; --field: 0 0 0; --field-a: .3;
+  --danger: #ff7b7b; --ok: #66d08c; --shadow: 0 0 0;
+}
+[data-theme="nord"] {
+  color-scheme: dark;
+  --bg1: #2e3440; --bg2: #3b4252; --bg3: #2a3a4a;
+  --text: #eceff4; --muted: #a3adc0; --accent: #88c0d0; --accent-2: #81a1c1; --on-accent: #1d2530;
+  --tint: 67 76 94; --tint-a: .5; --line: 216 222 233; --line-a: .14; --field: 36 41 51; --field-a: .45;
+  --danger: #bf616a; --ok: #a3be8c; --shadow: 10 14 22;
+}

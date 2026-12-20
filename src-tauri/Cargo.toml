@@ -1,0 +1,39 @@
+[package]
+name = "xceef"
+version = "1.1.0"
+description = "Multimedia EXIF viewer and editor"
+authors = ["Ramesh Rajendran"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "xceef_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "tray-icon", "image-png", "devtools"] }
+tauri-plugin-dialog = "=2.4.0"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-log = "2"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+kamadak-exif = "0.6"
+window-vibrancy = "0.6"
+rust_xlsxwriter = "0.106.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+opt-level = 3

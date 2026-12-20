@@ -1,66 +1,56 @@
+<div align="center">
+
+<img src="assets/icons/icon.png" alt="Xceef logo" width="128" height="128">
+
 # Xceef
 
-**See Beyond the Image** - A professional Electron-based desktop application for viewing and editing EXIF metadata of images and videos.
+**See Beyond the Image**
+
+A fast desktop viewer and editor for EXIF, IPTC and XMP metadata of images and videos<br>
+(JPEG, PNG, TIFF, HEIC, RAW, MP4, MOV, MKV, AVI, WebM…) on macOS, Windows and Linux.
+
+[Features](#features) · [Development](#development) · [Releasing](#releasing) · [Architecture](documentation/ARCHITECTURE.md)
+
+<a href="https://buymeacoffee.com/rrajendran">☕ Buy me a coffee</a>
+
+</div>
+
+---
+
+<div align="center">
+
+Built with Tauri 2 (Rust backend) and a small vanilla-JS UI in the Liquid Glass style. ExifTool does the reading and writing; a copy is bundled, so nothing needs installing (macOS/Linux need the system `perl`, present by default).
+
+</div>
 
 ## Features
 
-- **Professional Metadata Viewer**: Browse and categorize EXIF, IPTC, and XMP metadata
-- **Advanced Editing**: Edit metadata fields with undo/redo support (50-item history)
-- **Auto-Backup**: Automatic backup creation before saving changes (.Xceef.backup)
-- **Batch Processing**: Edit multiple files simultaneously
-- **Export Capabilities**: Export metadata as JSON, CSV, or TXT
-- **Keyboard Shortcuts**: 
-  - `Cmd/Ctrl+O`: Open File
-  - `Cmd/Ctrl+S`: Save Changes
-  - `Cmd/Ctrl+Shift+C`: Copy Metadata
-  - `Cmd/Ctrl+E`: Export Metadata
-  - `Cmd/Ctrl+,`: Settings
-- **Menu Bar App**: Runs in macOS menu bar (hides from dock when closed)
-- **Modern UI**: VS Code-inspired dark theme with multiple color palettes
-- **Cross-platform**: Windows, macOS, Linux support
+- Categorised metadata view, filter, raw JSON view; editable fields and custom tags
+- Undo/redo (50 steps) across saves, batch editing of many files, restore-original
+- Automatic backup before the first save (`<file>.Xceef.backup`); originals are never modified without one
+- Export to JSON / CSV / TXT; copy metadata
+- File-tree sidebar, tabs, drag and drop of files and folders, "Open with" file associations, single instance
+- 12 themes (Light, Dark, Classic Blue, Tech Neon, Elegant Purple, Warm Intelligence, Ocean, Forest, Sunset, Rose Quartz, Graphite, Nord) or follow the system
+- Menu-bar / tray mode (hides from the Dock when the window closes; toggle in Settings)
+- Signed in-app updates from GitHub Releases (manual check in the menu, optional check on launch)
 
-## Prerequisites
-
-- Node.js (v14 or later)
-- ExifTool (must be installed on your system)
-  - Download from: https://exiftool.org/
-  - Ensure `exiftool` is in your PATH
+Shortcuts: `Cmd/Ctrl+O` open · `Cmd/Ctrl+Shift+O` folder · `S` save · `Z` / `Shift+Z` undo/redo · `Shift+C` copy metadata · `E` export · `,` settings.
 
 ## Development
 
-1. Install dependencies: `npm install`
-2. Run: `npm start`
+Requires Node 20+, Rust 1.92+ and (macOS/Linux) `perl`.
 
-## Building
+```sh
+npm install
+npm run dev          # tauri dev: hot-reload UI, devtools, verbose logging
+npm test             # cargo tests (includes a real ExifTool round trip)
+npm run build        # signed release bundles (needs TAURI_SIGNING_PRIVATE_KEY)
+```
 
-To create installable packages:
+`npm run fetch-exiftool` downloads the pinned ExifTool into `src-tauri/resources/exiftool` (run automatically by dev/build).
 
-- Windows: `npm run dist`
-- Linux: `npm run dist`
-- macOS: `npm run dist`
+## Releasing
 
-This will generate installers for Windows (NSIS), Linux (AppImage), and macOS (DMG for both Intel and Apple Silicon).
+Tag `vX.Y.Z` and push; `.github/workflows/release.yml` builds all platforms and uploads `latest.json`. Add the repository secrets `TAURI_SIGNING_PRIVATE_KEY` (and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` if set). The matching public key is in `src-tauri/tauri.conf.json`.
 
-## Usage
-
-1. Launch Xceef
-2. Click the menu bar icon (macOS) or open from applications
-3. Navigate the file tree in the sidebar to select images/videos
-4. View categorized metadata in the main panel
-5. Edit fields as needed
-6. Save changes with auto-backup (Cmd/Ctrl+S)
-7. Export metadata to JSON/CSV/TXT (Cmd/Ctrl+E)
-8. Use undo/redo for change management
-
-## Supported Formats
-
-- **Images**: JPEG, PNG, TIFF, HEIC, RAW (CR2, NEF, and more)
-- **Videos**: MP4, AVI, MOV, MKV, WMV, FLV, WebM
-
-## Color Themes
-
-- Classic Blue Professional
-- Tech Neon
-- Elegant Purple
-- Warm Intelligence
-- Light Clean Mode
+See `documentation/ARCHITECTURE.md`.

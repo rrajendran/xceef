@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Xceef",
+  "version": "1.1.0",
+  "identifier": "com.xceef.app",
+  "build": {
+    "beforeDevCommand": "npm run fetch-exiftool && npm run dev:ui",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run fetch-exiftool && npm run build:ui",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Xceef",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 820,
+        "minHeight": 520,
+        "transparent": true,
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "resizable": true,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost ws://127.0.0.1:1420 http://127.0.0.1:1420"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "See Beyond the Image: view and edit EXIF, IPTC and XMP metadata",
+    "longDescription": "Xceef is a desktop viewer and editor of EXIF, IPTC and XMP metadata for images and videos, with batch editing, automatic backups and export to JSON, CSV or text.",
+    "copyright": "Ramesh Rajendran",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "resources": { "resources/exiftool": "exiftool" },
+    "createUpdaterArtifacts": true,
+    "fileAssociations": [
+      {
+        "ext": ["jpg", "jpeg", "png", "tiff", "tif", "heic", "heif", "webp", "gif", "bmp", "avif", "dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf", "srw"],
+        "name": "Image",
+        "description": "Image with EXIF metadata",
+        "role": "Viewer",
+        "mimeType": "image/jpeg"
+      },
+      {
+        "ext": ["mp4", "m4v", "mov", "mkv", "avi", "webm", "wmv", "flv", "mpg", "mpeg", "3gp", "mts", "m2ts"],
+        "name": "Video",
+        "description": "Video with metadata",
+        "role": "Viewer",
+        "mimeType": "video/mp4"
+      }
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVDRDE3QzQ4QzY0MzMwOEUKUldTT01FUEdTSHpSN0FvSmpIa2VVUk1DbEhmYnBmYXVnekdpVlEwQlhMT2xJZE80ZlVLWEFDNVcK",
+      "endpoints": ["https://github.com/rrajendran/xceef/releases/latest/download/latest.json"]
+    }
+  }
+}

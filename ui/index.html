@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xceef</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="app">
+      <header id="titlebar" data-tauri-drag-region>
+        <div class="tb-left" data-tauri-drag-region>
+          <button class="icon-btn" id="btn-sidebar" title="Toggle sidebar" aria-label="Toggle sidebar"></button>
+        </div>
+        <div class="tb-title" data-tauri-drag-region>Xceef</div>
+      </header>
+      <div id="update-banner" class="glass pill hidden" role="status"></div>
+      <main id="layout">
+        <aside id="sidebar" class="glass panel">
+          <div class="side-head"><span class="grow">Explorer</span><button class="icon-btn" id="btn-open" title="Open File (Cmd/Ctrl+O)" aria-label="Open file"></button><button class="icon-btn" id="btn-folder" title="Open Folder (Cmd/Ctrl+Shift+O)" aria-label="Open folder"></button><button class="icon-btn" id="btn-refresh-tree" title="Refresh tree" aria-label="Refresh tree">↻</button></div>
+          <div id="tree" role="tree"></div>
+          <div class="side-foot"><button class="btn" id="btn-settings" title="Settings (Cmd/Ctrl+,)" aria-label="Settings"></button></div>
+          <div id="resize" role="separator" aria-orientation="vertical"></div>
+        </aside>
+        <section id="workspace" class="glass panel">
+          <div id="tabs" role="tablist"></div>
+          <div id="content"></div>
+        </section>
+      </main>
+    </div>
+    <div id="drop-overlay" class="hidden"><div class="glass panel drop-card"><div class="drop-icon">⤓</div><div>Drop files or folders to open</div></div></div>
+    <div id="menu" class="glass ctx hidden" role="menu"></div>
+    <div id="sheet-host" class="hidden"></div>
+    <div id="toasts" aria-live="polite"></div>
+  </body>
+</html>
